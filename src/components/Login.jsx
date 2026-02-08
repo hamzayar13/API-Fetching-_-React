@@ -3,6 +3,7 @@ import { Container, Row, Col, Form, Button, Card } from "react-bootstrap";
 import { auth } from "../firebase";
 import { Auth_Context } from "../store/Auth-Context";
 import {
+  confirmPasswordReset,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from "firebase/auth";
@@ -28,6 +29,29 @@ const Login = () => {
     const { name, value } = e.target;
     setInputData((data) => ({ ...data, [name]: value }));
   };
+  const validateSignup = () => {
+    if (!/^\d{13}$/.test(inputData.cnic)) {
+      setError("CNIC must be exactly 11 digits");
+      return false;
+    }
+
+    if (!/^\d{11}$/.test(inputData.phone)) {
+      setError("Phone number must be exactly 11 digits");
+      return false;
+    }
+
+    if (inputData.password.length < 6) {
+      setError("Password must be at least 6 characters");
+      return false;
+    }
+
+    if (inputData.password !== inputData.confirmPassword) {
+      setError("Passwords do not match");
+      return false;
+    }
+
+    return true;
+  };
   const handleOnSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -41,6 +65,7 @@ const Login = () => {
         console.log("Sign in Successfully");
         navigate("/posts");
       } else {
+        if (!validateSignup()) return;
         await createUserWithEmailAndPassword(
           auth,
           inputData.email,
@@ -113,6 +138,14 @@ const Login = () => {
                     <>
                       <h2 className="auth-title">Sign Up</h2>
                       <Form onSubmit={handleOnSubmit}>
+                        <Form.Group className="mb-3" controlId="name">
+                          <Form.Label>Name</Form.Label>
+                          <Form.Control
+                            type="text"
+                            name="name"
+                            placeholder="Enter name here"
+                          />
+                        </Form.Group>
                         <Form.Group className="mb-3" controlId="email">
                           <Form.Label>Email</Form.Label>
                           <Form.Control
@@ -123,6 +156,32 @@ const Login = () => {
                             onChange={handleOnChange}
                           />
                         </Form.Group>
+                        <Form.Group className="mb-3" controlId="cnic">
+                          <Form.Label>CNIC</Form.Label>
+                          <Form.Control
+                            type="text"
+                            name="cnic"
+                            maxLength={13}
+                            value={inputData.cnic}
+                            onChange={handleOnChange}
+                            placeholder="Enter CNIC"
+                          />
+                        </Form.Group>
+                        <Form.Group className="mb-3" controlId="phone">
+                          <Form.Label>Phone</Form.Label>
+                          <Form.Control
+                            type="text"
+                            name="phone"
+                            maxLength={11}
+                            value={inputData.phone}
+                            onChange={handleOnChange}
+                            placeholder="Enter Phone Number"
+                          />
+                        </Form.Group>
+                        <Form.Group className="mb-3" controlId="dob">
+                          <Form.Label>DOB</Form.Label>
+                          <Form.Control type="date" name="date" />
+                        </Form.Group>
                         <Form.Group className="mb-3" controlId="password">
                           <Form.Label>Password</Form.Label>
                           <Form.Control
@@ -131,6 +190,19 @@ const Login = () => {
                             value={inputData.password}
                             placeholder="Enter password"
                             onChange={handleOnChange}
+                          />
+                        </Form.Group>
+                        <Form.Group
+                          className="mb-3"
+                          controlId="confirmPassword"
+                        >
+                          <Form.Label>Confirm Password</Form.Label>
+                          <Form.Control
+                            type="password"
+                            name="confirmPassword"
+                            value={inputData.confirmPassword}
+                            onChange={handleOnChange}
+                            placeholder="Confirm password"
                           />
                         </Form.Group>
                         <Button
