@@ -9,7 +9,7 @@ const Home = () => {
     try {
       await signOut(auth);
       console.log("Logged Out Successfully");
-    } catch {
+    } catch (error) {
       console.error("Sign out Error", error.message);
     }
   };
@@ -36,7 +36,7 @@ const Home = () => {
               <div className="card-footer">
                 <button
                   className="btn btn-primary btn-delete"
-                  onClick={(e) => handleDelete(post.id)}
+                  onClick={() => handleDelete(post.id)}
                 >
                   Delete
                 </button>

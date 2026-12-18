@@ -2,6 +2,7 @@ import { createContext, useEffect, useState } from "react";
 import { auth } from "../firebase";
 import { onAuthStateChanged } from "firebase/auth";
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const Auth_Context = createContext();
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);

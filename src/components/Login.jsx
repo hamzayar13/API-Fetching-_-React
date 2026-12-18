@@ -3,7 +3,6 @@ import { Container, Row, Col, Form, Button, Card } from "react-bootstrap";
 import { auth } from "../firebase";
 import { Auth_Context } from "../store/Auth-Context";
 import {
-  confirmPasswordReset,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from "firebase/auth";
