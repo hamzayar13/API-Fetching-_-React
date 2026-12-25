@@ -8,9 +8,11 @@ import "./App.css";
 import Edit from "./components/Edit";
 import { useContext } from "react";
 
+// Created once, outside App, so a re-render does not throw away their state.
+const HomeDelay = WithLoading(Home);
+const EditDelay = WithLoading(Edit);
+
 function App() {
-  const HomeDelay = WithLoading(Home);
-  const EditDelay = WithLoading(Edit);
   const { user, loading } = useContext(Auth_Context);
 
   if (loading) return null;

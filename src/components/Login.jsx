@@ -6,7 +6,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from "firebase/auth";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 
 const Login = () => {
   const { user } = useContext(Auth_Context);
@@ -15,14 +15,16 @@ const Login = () => {
   const [inputData, setInputData] = useState({
     email: "",
     password: "",
+    confirmPassword: "",
+    cnic: "",
+    phone: "",
   });
   const [error, setError] = useState("");
   const handleSigninMethod = () => {
     setIsSignin(!isSignin);
   };
   if (user) {
-    navigate("/posts");
-    return null;
+    return <Navigate to="/posts" replace />;
   }
   const handleOnChange = (e) => {
     const { name, value } = e.target;
@@ -30,7 +32,7 @@ const Login = () => {
   };
   const validateSignup = () => {
     if (!/^\d{13}$/.test(inputData.cnic)) {
-      setError("CNIC must be exactly 11 digits");
+      setError("CNIC must be exactly 13 digits, without dashes");
       return false;
     }
 

@@ -1,12 +1,22 @@
-# React + Vite
+# API Fetching
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sign in, then read, add, edit and delete posts through an external API.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+git clone https://github.com/hamzayar13/API-Fetching-_-React.git
+cd API-Fetching-_-React
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Vite prints the local address, usually http://localhost:5173. `npm run build` makes a production build and `npm run lint` checks the code.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## How it works
+
+- Sign-in and sign-up use Firebase Authentication with email and password.
+- Posts come from [JSONPlaceholder](https://jsonplaceholder.typicode.com), a free test API that accepts changes but does not store them, so they reset on reload.
+- Shared state lives in a reducer and React context (`src/store`). The interface uses React Bootstrap.
+- To use your own Firebase project, replace the config in `src/firebase.js`. A Firebase web API key identifies the project and is not a secret: access is controlled by your Firebase security rules and authorised domains.
+- The sign-up form checks the name, CNIC, phone and date of birth fields in the browser only. They are never sent or saved, so use made-up values.
